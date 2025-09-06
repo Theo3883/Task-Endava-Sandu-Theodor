@@ -1,0 +1,44 @@
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+*.log
+
+# Database
+*.db
+
+# Others
+*.pdb
+*.cache
+*.config
+*.ide
+*.sdf
+*.dbmdl
+*.bak
+*.backup
+*.mdf
+*.ldf
+
+# Test results
+TestResults/
+
+# Publish output
+publish/
+
+# Rider
+.idea/
+*.sln.iml

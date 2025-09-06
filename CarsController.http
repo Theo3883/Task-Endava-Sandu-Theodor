@@ -1,0 +1,68 @@
+### Get all cars
+GET https://localhost:61341/api/cars
+Accept: application/json
+
+### Check insurance validity for a car (example: carId=1, date=2024-06-01)
+GET https://localhost:61341/api/cars/1/insurance-valid?date=2024-06-01
+Accept: application/json
+
+### Test validation error cases
+
+### Missing date parameter (400 Bad Request)
+GET https://localhost:61341/api/cars/1/insurance-valid
+Accept: application/json
+
+### Invalid date format (400 Bad Request)
+GET https://localhost:61341/api/cars/1/insurance-valid?date=invalid-date
+Accept: application/json
+
+### Date too far in past (400 Bad Request)
+GET https://localhost:61341/api/cars/1/insurance-valid?date=1800-01-01
+Accept: application/json
+
+### Date too far in future (400 Bad Request)
+GET https://localhost:61341/api/cars/1/insurance-valid?date=2200-12-31
+Accept: application/json
+
+### Impossible date (400 Bad Request)
+GET https://localhost:61341/api/cars/1/insurance-valid?date=2024-02-30
+Accept: application/json
+
+### Invalid car ID - negative (400 Bad Request)
+GET https://localhost:61341/api/cars/-1/insurance-valid?date=2024-06-01
+Accept: application/json
+
+### Non-existent car ID (404 Not Found)
+GET https://localhost:61341/api/cars/999/insurance-valid?date=2024-06-01
+Accept: application/json
+
+### Register an insurance claim for a car
+POST https://localhost:61341/api/cars/1/claims
+Content-Type: application/json
+
+{
+  "claimDate": "2024-08-15",
+  "description": "Rear-end collision at traffic light", 
+  "amount": 2500.00
+}
+
+### Get car history (policies and claims chronologically)
+GET https://localhost:61341/api/cars/1/history
+Accept: application/json
+
+### Get car history for car 2
+GET https://localhost:61341/api/cars/2/history
+Accept: application/json
+
+### Background Service Testing
+### The PolicyExpirationService runs automatically and logs expired policies
+### 
+### The simplified service:
+### - Runs every 30 seconds (for testing)
+### - Finds all expired policies (EndDate < today)
+### - Logs to BOTH console AND file: bin/Debug/net8.0/policy_expirations.log
+### - Prevents duplicate logs using PolicyExpirationLog table
+### - Simple format: [timestamp] Policy EXPIRED - ID: X, Provider: Y, Car: VIN, End Date: YYYY-MM-DD
+### 
+### Check logs with:
+### cat bin/Debug/net8.0/policy_expirations.log
